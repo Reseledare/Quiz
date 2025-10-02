@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Italien & Cinque Terre – Webbquiz (v2)</title>
+  <meta name="description" content="Färdigpaketerat webbquiz. Öppna filen och kör!" />
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1024; --panel:#0e1633; --card:#101a3a; --text:#e6e7ea; --muted:#a9b0bd;
+      --brand:#22d3ee; --brand-2:#a78bfa; --green:#10b981; --red:#ef4444;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    html{color-scheme: dark;}
+    body{margin:0; font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text); background: radial-gradient(1200px 800px at 10% 10%, #1b254b 0%, transparent 60%),
+                         radial-gradient(900px 700px at 90% 20%, #2a1b4b 0%, transparent 55%),
+                         radial-gradient(700px 600px at 50% 100%, #0b5b66 0%, transparent 60%), var(--bg);}
+    .wrap{min-height:100%; display:grid; place-items:center; padding:24px}
+    .app{width:100%; max-width:1000px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.07); border-radius:20px; overflow:hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35);}
+    header{padding:20px 20px 14px; background:linear-gradient(135deg, rgba(34,211,238,.12), rgba(167,139,250,.12)); border-bottom:1px solid rgba(255,255,255,0.06);}
+    .top{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:clamp(18px, 3vw, 24px)}
+    .brand img{height:36px; width:auto}
+    .subtitle{color:var(--muted); font-size:14px}
+    .hero{display:grid; grid-auto-flow:column; gap:8px; overflow:auto; padding:10px 2px}
+    .hero img{height:120px; width:auto; border-radius:12px; object-fit:cover; border:1px solid rgba(255,255,255,.12);}
+    .progress{height:8px; width:100%; background:rgba(255,255,255,.06); border-radius:999px; overflow:hidden}
+    .progress>span{display:block; height:100%; background:linear-gradient(90deg, var(--brand), var(--brand-2)); width:0%}
+    .landing{position:fixed; inset:0; background:rgba(11,16,36,.85); backdrop-filter: blur(6px);
+      display:flex; align-items:center; justify-content:center; padding:24px}
+    .landing-card{max-width:720px; width:100%; background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:22px}
+    .startbtn{margin-top:14px; padding:12px 16px; border:none; border-radius:12px;
+      background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:#0b1024; font-weight:800; cursor:pointer}
+    main{padding:20px}
+    @media (min-width: 880px){ main{display:grid; grid-template-columns: 1.1fr .9fr; gap:16px} .aside{position:relative} .sticky{position:sticky; top:12px} }
+    .card{background:#141f45; border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:18px}
+    .q{font-size:clamp(18px, 2.5vw, 22px); font-weight:800; line-height:1.3; margin:4px 0 14px; color:var(--text)}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; font-size:12px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:var(--text)}
+    .options{display:grid; gap:10px}
+    .opt{text-align:left; border:1px solid rgba(255,255,255,.18); background:#172354;
+      padding:14px 16px; border-radius:14px; cursor:pointer; transition:transform .08s ease, border-color .12s ease, background .12s ease;
+      display:flex; align-items:center; gap:10px; color:var(--text)}
+    .opt span{color:var(--text)}
+    .opt:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.28)}
+    .opt[aria-pressed="true"].correct{border-color:rgba(16,185,129,.9); background:#123b2e}
+    .opt[aria-pressed="true"].wrong{border-color:rgba(239,68,68,.9); background:#3a1a1a}
+    .kbd{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-weight:700; font-size:12px; color:var(--text)}
+    .muted{color:var(--muted)} .info{margin-top:12px; font-size:14px; background:#0f1738; border:1px dashed rgba(255,255,255,.25); padding:12px; border-radius:12px; color:var(--text)}
+    .footer{margin-top:14px; display:flex; gap:10px; justify-content:space-between; align-items:center}
+    .btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.24); background:#162044; color:var(--text); font-weight:800; cursor:pointer}
+    .btn:disabled{opacity:.55; cursor:not-allowed} .btn-primary{background:linear-gradient(90deg, var(--brand), var(--brand-2)); border:none; color:#0b1024; font-weight:800}
+    .results{display:grid; gap:10px} .res-item{border:1px solid rgba(255,255,255,.20); border-radius:12px; padding:10px; background:#141f45}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app" role="application" aria-label="Italien & Cinque Terre – Webbquiz (v2)">
+      <header>
+        <div class="top">
+          <div class="brand">
+            <img src="assets/logo.svg" alt="Quizlogotyp" />
+            <span>Italien & Cinque Terre – Webbquiz (v2)</span>
+          </div>
+          <div class="subtitle">15 frågor • klicka ett alternativ • facit direkt</div>
+        </div>
+        <div class="hero" aria-hidden="true">
+          <img src="assets/img1.svg" alt="Bild" loading="lazy"/><img src="assets/img2.svg" alt="Bild" loading="lazy"/><img src="assets/img3.svg" alt="Bild" loading="lazy"/><img src="assets/img4.svg" alt="Bild" loading="lazy"/><img src="assets/img5.svg" alt="Bild" loading="lazy"/><img src="assets/img6.svg" alt="Bild" loading="lazy"/>
+        </div>
+        <div class="progress" aria-label="Framsteg"><span id="bar" style="width:0%"></span></div>
+      </header>
+
+      <main>
+        <section class="card" aria-live="polite">
+          <div class="chip" id="counter">Fråga 1 / 15</div>
+          <h2 class="q" id="question">Laddar fråga…</h2>
+          <div class="options" id="options"></div>
+          <div class="info" id="info" hidden></div>
+          <div class="footer">
+            <button class="btn" id="restart" title="Börja om" aria-label="Börja om">↻ Börja om</button>
+            <button class="btn btn-primary" id="next" disabled>Nästa fråga</button>
+          </div>
+        </section>
+
+        <aside class="aside">
+          <div class="sticky">
+            <div class="card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px">
+                <div style="font-weight:800">Din poäng</div>
+                <div id="scoreBadge" class="chip">0 / 15</div>
+              </div>
+              <p class="muted" style="margin-top:0">Varje fråga rätt ger 1 poäng. Du får se rätt svar direkt.</p>
+            </div>
+            <div style="height:10px"></div>
+            <div class="card" id="results" hidden>
+              <div style="font-weight:800; margin-bottom:8px">Resultat</div>
+              <div class="results" id="resultsList"></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <div class="landing" id="landing" role="dialog" aria-modal="true" aria-labelledby="l-title">
+    <div class="landing-card">
+      <h1 id="l-title">Välkommen!</h1>
+      <p>Starta när du är redo. Du får facit direkt efter varje klick.</p>
+      <button class="startbtn" id="startBtn">▶ Starta quiz</button>
+    </div>
+  </div>
+
+  <script>
+  const QUESTIONS = [
+    {id:1, text:'Vilken är Italiens huvudstad?', options:['Milano', 'Rom', 'Florens', 'Neapel'], correctIndex:1, info:'Italiens huvudstad är Rom, känt för Colosseum och Vatikanstaten.'},
+    {id:2, text:'Vilket hav ligger Cinque Terre vid?', options:['Adriatiska havet', 'Tyrrenska havet', 'Liguriska havet', 'Joniska havet'], correctIndex:2, info:'Cinque Terre ligger vid Liguriska havet.'},
+    {id:3, text:'Hur många byar består Cinque Terre av?', options:['3', '4', '5', '7'], correctIndex:2, info:'Monterosso, Vernazza, Corniglia, Manarola och Riomaggiore.'},
+    {id:4, text:'Vilken av följande är inte en by i Cinque Terre?', options:['Vernazza', 'Manarola', 'Monterosso al Mare', 'Portofino'], correctIndex:3, info:'Portofino hör till Rivieran men inte Cinque Terre.'},
+    {id:5, text:'Vilken pastaform är mest typisk för Ligurien?', options:['Trofie', 'Penne', 'Fusilli', 'Ravioli'], correctIndex:0, info:'Trofie serveras ofta med Pesto Genovese.'},
+    {id:6, text:'Vad heter den berömda basilikan i Rom med Petersplatsen framför?', options:['Santa Croce', 'Peterskyrkan', 'Santa Maria Maggiore', 'Lateranbasilikan'], correctIndex:1, info:'Peterskyrkan ligger i Vatikanstaten.'},
+    {id:7, text:"Vad betyder 'Cinque Terre' på svenska?", options:['Fem stränder', 'Fem länder', 'Fem byar', 'Fem jordar'], correctIndex:2, info:'Syftar på de fem byarna.'},
+    {id:8, text:'Vilken italiensk region tillhör Cinque Terre?', options:['Toscana', 'Ligurien', 'Lazio', 'Umbrien'], correctIndex:1, info:'Cinque Terre ligger i Ligurien.'},
+    {id:9, text:'Vilken dryck förknippas starkt med Cinque Terre?', options:['Limoncello', 'Sciacchetrà (sött vin)', 'Aperol Spritz', 'Chianti'], correctIndex:1, info:'Ett lokalt passitovin.'},
+    {id:10, text:'Vilken av dessa städer ligger närmast Cinque Terre?', options:['Pisa', 'Florens', 'Genua', 'Venedig'], correctIndex:2, info:'Närmaste storstad i alternativen är Genua (navet är La Spezia).'},
+    {id:11, text:'Hur många regioner finns i Italien?', options:['18', '19', '20', '21'], correctIndex:2, info:'Det finns 20 regioner.'},
+    {id:12, text:'Vilket världsarvsorgan skyddar Cinque Terre?', options:['UNESCO', 'WWF', 'EU Heritage', 'FAO'], correctIndex:0, info:'UNESCO-listat sedan 1997.'},
+    {id:13, text:'Vad heter tåglinjen som förbinder Cinque Terre-byarna?', options:['Treno Azzurro', 'Cinque Terre Express', 'Ferrovia Ligure', 'Riviera Rail'], correctIndex:1, info:'Går mellan Levanto och La Spezia.'},
+    {id:14, text:'Vilket år förenades Italien till ett land?', options:['1811', '1861', '1901', '1946'], correctIndex:1, info:'Kungariket Italien utropades 1861.'},
+    {id:15, text:'Vilken maträtt har sitt ursprung i Ligurien?', options:['Pizza Margherita', 'Pesto Genovese', 'Lasagne al Forno', 'Risotto alla Milanese'], correctIndex:1, info:'Peston kommer från Genua.'}
+  ];
+
+  const qEl = document.getElementById('question');
+  const optionsEl = document.getElementById('options');
+  const infoEl = document.getElementById('info');
+  const nextBtn = document.getElementById('next');
+  const restartBtn = document.getElementById('restart');
+  const counterEl = document.getElementById('counter');
+  const scoreBadge = document.getElementById('scoreBadge');
+  const bar = document.getElementById('bar');
+  const results = document.getElementById('results');
+  const resultsList = document.getElementById('resultsList');
+  const landing = document.getElementById('landing');
+  const startBtn = document.getElementById('startBtn');
+
+  let index = 0;
+  let selected = null;
+  const answers = [];
+
+  function render(){
+    const total = QUESTIONS.length;
+    const current = QUESTIONS[index];
+    counterEl.textContent = `Fråga ${{index+1} / ${{total}`;
+    qEl.textContent = current.text;
+    optionsEl.innerHTML = '';
+    infoEl.hidden = true; infoEl.textContent = '';
+    nextBtn.disabled = true;
+    selected = null;
+
+    current.options.forEach((opt, i)=>{
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.setAttribute('role','button');
+      btn.setAttribute('aria-pressed','false');
+      btn.innerHTML = `<span class="kbd">${{String.fromCharCode(97+i)})</span> <span>${{opt}</span>`;
+      btn.addEventListener('click', ()=> onSelect(i, btn));
+      optionsEl.appendChild(btn);
+    });
+
+    const progress = Math.round(((index) / total) * 100);
+    bar.style.width = progress + '%';
+    updateScoreBadge();
+  }
+
+  function onSelect(i, el){
+    if (selected !== null) return;
+    selected = i;
+    const current = QUESTIONS[index];
+    const correct = i === current.correctIndex;
+
+    [...optionsEl.children].forEach((child, idx)=>{
+      child.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+      if (idx === current.correctIndex) child.classList.add('correct');
+      if (idx === i && !correct) child.classList.add('wrong');
+    });
+
+    infoEl.hidden = false;
+    infoEl.innerHTML = correct
+      ? `✅ Rätt! ${{current.info}`
+      : `❌ Inte riktigt. Rätt svar: <b>${{current.options[current.correctIndex]}</b>. ${{current.info}`;
+
+    nextBtn.disabled = false;
+    updateScoreBadge();
+  }
+
+  function calcScoreTemp(){
+    let s = 0;
+    answers.forEach((ans, idx)=>{ if (ans === QUESTIONS[idx].correctIndex) s++; });
+    if (selected !== null){ if (selected === QUESTIONS[index].correctIndex) s++; }
+    return s;
+  }
+
+  function updateScoreBadge(){
+    scoreBadge.textContent = `${{calcScoreTemp()} / ${{QUESTIONS.length}`;
+  }
+
+  function onNext(){
+    if (selected === null) return;
+    answers.push(selected);
+    const isLast = index === QUESTIONS.length - 1;
+    if (!isLast){
+      index++;
+      render();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults(){
+    bar.style.width = '100%';
+    results.hidden = false;
+    resultsList.innerHTML = '';
+    const score = answers.reduce((acc, ans, i)=> acc + (ans === QUESTIONS[i].correctIndex ? 1 : 0), 0);
+    scoreBadge.textContent = `${{score} / ${{QUESTIONS.length}`;
+
+    QUESTIONS.forEach((q, qi)=>{
+      const ans = answers[qi];
+      const correct = ans === q.correctIndex;
+      const item = document.createElement('div');
+      item.className = 'res-item';
+      item.innerHTML = `
+        <div style="display:flex; gap:8px; align-items:flex-start">
+          <div style="font-weight:800">${{correct ? '✅' : '❌'}</div>
+          <div>
+            <div style="font-weight:800">${{q.text}</div>
+            <div class="muted" style="font-size:14px">Ditt svar: <span ${{correct ? '' : 'style="text-decoration:line-through"'}>${{q.options[ans]}</span>${{correct ? '' : ` → Rätt: <b>${{q.options[q.correctIndex]}</b>`}</div>
+          </div>
+        </div>`;
+      resultsList.appendChild(item);
+    });
+
+    qEl.textContent = '🎉 Klart! Se sammanställningen till höger eller börja om.';
+    optionsEl.innerHTML = '';
+    infoEl.hidden = true;
+    nextBtn.disabled = true;
+  }
+
+  function onRestart(){
+    index = 0; selected = null; answers.length = 0; results.hidden = true; resultsList.innerHTML = '';
+    render();
+  }
+
+  document.getElementById('startBtn').addEventListener('click', ()=>{ landing.style.display = 'none'; });
+  nextBtn.addEventListener('click', onNext);
+  restartBtn.addEventListener('click', onRestart);
+  render();
+  </script>
+</body>
+</html>
